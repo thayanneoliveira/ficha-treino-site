@@ -1,4 +1,7 @@
-/* Base styling for dark-themed training website */
+/*
+ * Estilos para o site de ficha de treino interativo.
+ * Mantém um tema escuro com elementos contrastantes e amigáveis ao usuário.
+ */
 
 :root {
   --bg-color: #0f1116;
@@ -6,11 +9,14 @@
   --primary-color: #5eb1ff;
   --text-color: #d8d8d8;
   --heading-color: #ffffff;
-  --accent-color: #7ed56f;
+  --card-bg: #1e2430;
+  --card-hover: #293343;
+  --accent-color: #ff5252;
+  --border-radius: 8px;
+  --max-content-width: 960px;
   --nav-height: 60px;
-  --max-content-width: 800px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 }
 
 html,
@@ -22,97 +28,211 @@ body {
   scroll-behavior: smooth;
 }
 
-/* Header and navigation */
+/* Cabeçalho */
 .header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  height: var(--nav-height);
-  background-color: var(--section-bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-  z-index: 100;
-}
-
-.navbar {
   width: 100%;
-  max-width: var(--max-content-width);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 1rem;
-}
-
-.nav-logo {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--primary-color);
-}
-
-.nav-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 1.2rem;
-}
-
-.nav-list li a {
-  color: var(--text-color);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: color 0.2s ease;
-}
-
-.nav-list li a:hover,
-.nav-list li a:focus {
-  color: var(--primary-color);
-}
-
-/* Main content sections */
-main {
-  padding-top: calc(var(--nav-height) + 1rem);
-}
-
-.section {
-  padding: 3rem 1.5rem;
-  margin: 0 auto;
-  max-width: var(--max-content-width);
   background-color: var(--section-bg);
-  margin-bottom: 1.5rem;
-  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--primary-color);
+}
+
+main {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Seções genéricas */
+.section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: var(--section-bg);
+  border-radius: var(--border-radius);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
+.section.hidden {
+  display: none;
+}
+
 .section h2 {
-  color: var(--heading-color);
   margin-top: 0;
   margin-bottom: 1rem;
-  font-size: 1.5rem;
+  color: var(--heading-color);
+  font-size: 1.8rem;
 }
 
-.section ul {
-  margin: 0 0 1rem 1.2rem;
-  padding: 0;
+.section p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  line-height: 1.5;
 }
 
-.section ul li {
-  margin-bottom: 0.5rem;
-  line-height: 1.4;
+/* Grade semanal */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
 }
 
-/* Footer */
-.footer {
-  text-align: center;
+.day-card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
   padding: 1.5rem;
-  background-color: var(--section-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.day-card:hover {
+  background-color: var(--card-hover);
+  transform: translateY(-2px);
+}
+
+.day-card h3 {
+  margin-top: 0;
+  color: var(--heading-color);
+  font-size: 1.2rem;
+}
+
+.day-card p {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.9rem;
   color: var(--text-color);
 }
 
-.footer p {
-  margin: 0;
-  font-size: 0.85rem;
+.start-btn {
+  padding: 0.6rem 1rem;
+  background-color: var(--primary-color);
+  color: #0f1116;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.start-btn:hover {
+  background-color: var(--accent-color);
+}
+
+/* Conteúdo do treino */
+#video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  background-color: var(--card-bg);
+}
+
+#video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--border-radius);
+}
+
+.exercise-info {
+  margin-top: 1rem;
+  background-color: var(--card-bg);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+}
+
+.exercise-info h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+  font-size: 1.3rem;
+}
+
+.exercise-info p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+/* Botões de navegação */
+.nav-buttons {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 0.6rem 0;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f1116;
+  background-color: var(--primary-color);
+  transition: background-color 0.2s ease;
+}
+
+.nav-btn.primary {
+  background-color: var(--accent-color);
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background-color: var(--accent-color);
+}
+
+/* Lista de exercícios */
+.exercise-list {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exercise-chip {
+  padding: 0.4rem 0.8rem;
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: var(--text-color);
+}
+
+.exercise-chip.active {
+  background-color: var(--primary-color);
+  color: #0f1116;
+}
+
+.exercise-chip:hover {
+  background-color: var(--card-hover);
+}
+
+/* Rodapé */
+.footer {
+  text-align: center;
+  padding: 1rem 0;
+  background-color: var(--section-bg);
+  color: var(--text-color);
+  font-size: 0.8rem;
 }

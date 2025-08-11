@@ -3,121 +3,54 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ficha de Treino – Perda de Gordura e Ganho de Massa Muscular</title>
+    <title>Ficha de Treino – Plano Semanal Interativo</title>
+    <!-- Link to external stylesheet -->
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="header">
-      <nav class="navbar">
-        <div class="nav-logo">Ficha de Treino</div>
-        <ul class="nav-list">
-          <li><a href="#objetivo">Objetivo</a></li>
-          <li><a href="#estrutura">Estrutura</a></li>
-          <li><a href="#aquecimento">Aquecimento</a></li>
-          <li><a href="#exercicios-compostos">Compostos</a></li>
-          <li><a href="#exercicios-isolados">Isolados</a></li>
-          <li><a href="#finalizador">Cardio</a></li>
-          <li><a href="#observacoes">Observações</a></li>
-        </ul>
-      </nav>
+      <h1 class="site-title">Ficha de Treino</h1>
     </header>
-
     <main>
-      <section id="objetivo" class="section">
-        <h2>Objetivo e Perfil</h2>
-        <p>
-          O objetivo deste programa é perder <strong>5&nbsp;kg de gordura</strong> e
-          ganhar massa muscular, com foco em reduzir gordura na região do pescoço
-          e peitoral.
-        </p>
-        <p>
-          Perfil do praticante: homem de 38&nbsp;anos, 1,80&nbsp;m, 89&nbsp;kg.
-          Treina musculação <strong>3&nbsp;vezes por semana</strong> durante
-          45–60 minutos.
-        </p>
+      <!-- Overview section: weekly schedule and start buttons -->
+      <section id="overview" class="section">
+        <h2>Seu Plano de Treino Semanal</h2>
+        <p>Escolha um dia para iniciar o treino correspondente e acompanhar os exercícios com vídeo, série e foco.</p>
+        <div class="week-grid">
+          <!-- Cards for each training day will be inserted here by the script -->
+        </div>
       </section>
 
-      <section id="estrutura" class="section">
-        <h2>Estrutura do Treino</h2>
-        <p>
-          Divisão do treino em <strong>Full&nbsp;Body</strong> (corpo inteiro) para
-          otimizar o gasto calórico e a frequência de estímulo.
-        </p>
-        <p>
-          Realize treinos A/B/C alternados <strong>3&nbsp;vezes por semana</strong>,
-          respeitando pelo menos um dia de descanso entre sessões. Cada sessão
-          dura 45–60 minutos, com <em>intensidade moderada/alta</em> e
-          <strong>45–60&nbsp;seg</strong> de descanso entre exercícios isolados e
-          <strong>60–90&nbsp;seg</strong> entre exercícios compostos.
-        </p>
-      </section>
-
-      <section id="aquecimento" class="section">
-        <h2>Aquecimento (5–7&nbsp;min)</h2>
-        <ul>
-          <li>Bicicleta ergométrica, esteira inclinada ou elíptico em ritmo moderado.</li>
-          <li>Alongamento dinâmico de ombros, braços e quadril.</li>
-        </ul>
-      </section>
-
-      <section id="exercicios-compostos" class="section">
-        <h2>Exercícios Compostos</h2>
-        <p>Foco em hipertrofia e gasto calórico.</p>
-        <ul>
-          <li>Supino reto com barra – 4×8–10 repetições</li>
-          <li>Agachamento livre ou no smith – 4×10–12 repetições</li>
-          <li>Remada curvada com barra – 4×8–10 repetições</li>
-          <li>Desenvolvimento com halteres (ombros) – 3×10–12 repetições</li>
-          <li>Levantamento terra romeno – 3×10–12 repetições</li>
-        </ul>
-      </section>
-
-      <section id="exercicios-isolados" class="section">
-        <h2>Exercícios Isolados</h2>
-        <p>Foco estético e reforço muscular.</p>
-        <ul>
-          <li>Crucifixo inclinado com halteres – 3×12 repetições</li>
-          <li>Rosca direta com barra – 3×10–12 repetições</li>
-          <li>Tríceps na polia ou banco – 3×12–15 repetições</li>
-          <li>Elevação lateral (ombros) – 3×12–15 repetições</li>
-          <li>Abdominal infra na barra ou banco – 3×até a falha técnica</li>
-        </ul>
-      </section>
-
-      <section id="finalizador" class="section">
-        <h2>Finalizador Cardio (10–15&nbsp;min)</h2>
-        <ul>
-          <li>
-            <strong>HIIT na esteira:</strong> 30&nbsp;seg de corrida rápida +
-            1&nbsp;min de caminhada leve (8–10 repetições)
-          </li>
-          <li>
-            <strong>Bicicleta ergométrica:</strong> carga moderada e ritmo
-            contínuo
-          </li>
-        </ul>
-      </section>
-
-      <section id="observacoes" class="section">
-        <h2>Observações Importantes</h2>
-        <ul>
-          <li>
-            Nos dias sem musculação, faça 20–30&nbsp;min de caminhada rápida ou
-            bicicleta.
-          </li>
-          <li>Foque na execução perfeita antes de aumentar as cargas.</li>
-          <li>Anote cargas, repetições e progressões semanalmente.</li>
-          <li>Mantenha o plano alimentar alinhado com o treino.</li>
-          <li>
-            Para definição de pescoço e peitoral, a chave é o déficit calórico
-            aliado ao fortalecimento geral.
-          </li>
-        </ul>
+      <!-- Workout section: shows video and exercise details -->
+      <section id="workout" class="section hidden">
+        <h2 id="workout-title"></h2>
+        <div id="video-container">
+          <iframe
+            id="workout-video"
+            src=""
+            title="Exercício"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="exercise-info">
+          <h3 id="exercise-name"></h3>
+          <p id="exercise-series"></p>
+          <p id="exercise-focus"></p>
+        </div>
+        <div class="nav-buttons">
+          <button id="prev-btn" class="nav-btn">Anterior</button>
+          <button id="finish-btn" class="nav-btn primary">Finalizar Treino</button>
+          <button id="next-btn" class="nav-btn">Próximo</button>
+        </div>
+        <div id="exercise-list" class="exercise-list"></div>
       </section>
     </main>
-
     <footer class="footer">
       <p>&copy; 2025 Ficha de Treino. Todos os direitos reservados.</p>
     </footer>
+    <!-- JavaScript for interactivity -->
+    <script src="script.js"></script>
   </body>
 </html>
